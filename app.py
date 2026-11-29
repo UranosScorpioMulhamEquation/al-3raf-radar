@@ -70,11 +70,11 @@ except Exception:
 
 
 # ==============================================================================
-# 1. إعدادات الصفحة والتصميم العربي (RTL)
+# 1. إعدادات الصفحة والتصميم العربي الاحترافي (RTL - Cosmic Luxury UI)
 # ==============================================================================
 st.set_page_config(
-    page_title="رادار العرّاف - تطوير استرو رادار",
-    page_icon="☉",
+    page_title="رادار العرّاف | استرو رادار",
+    page_icon="🪐",
     layout="wide",
     initial_sidebar_state="expanded",
 )
@@ -82,43 +82,206 @@ st.set_page_config(
 st.markdown(
     """
     <style>
-    @import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap');
-    html, body, [class*="css"] {
-        direction: rtl;
-        text-align: right;
-        font-family: 'IBM Plex Sans Arabic', Tahoma, Arial, sans-serif;
-        background-color: #FBF9F5;
-        color: #1C1917;
+    /* استدعاء خطوط عربية فاخرة ومحسنة للشاشات الرقمية */
+    @import url('https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap');
+
+    :root {
+        --font-main: 'IBM Plex Sans Arabic', -apple-system, BlinkMacSystemFont, sans-serif;
+        --font-title: 'Amiri', Georgia, serif;
+        --bg-space: #070A11;
+        --card-bg: rgba(18, 26, 44, 0.7);
+        --card-border: rgba(229, 184, 105, 0.22);
+        --gold-glow: #F59E0B;
+        --starlight-gold: #E5B869;
+        --text-primary: #F8FAFC;
+        --text-secondary: #94A3B8;
+        --accent-blue: #38BDF8;
     }
-    .stSelectbox, .stTextInput, .stDateInput, .stTimeInput, .stRadio, .stNumberInput {
-        direction: rtl;
-        text-align: right;
+
+    /* ---------------- 1. ضبط الخلفية والخطوط والاتجاه العام ---------------- */
+    html, body, [class*="css"], .stApp {
+        direction: rtl !important;
+        text-align: right !important;
+        font-family: var(--font-main) !important;
+        background-color: var(--bg-space) !important;
+        background-image: 
+            radial-gradient(circle at 90% 10%, rgba(56, 189, 248, 0.08) 0%, transparent 40%),
+            radial-gradient(circle at 10% 90%, rgba(245, 158, 11, 0.06) 0%, transparent 40%),
+            linear-gradient(180deg, #070A11 0%, #0F172A 100%) !important;
+        color: var(--text-primary) !important;
     }
+
+    /* شريط الرأس الافتراضي في Streamlit */
+    [data-testid="stHeader"] {
+        background: transparent !important;
+    }
+
+    /* ---------------- 2. البانر الرئيسي الفاخر (Astro Banner) ---------------- */
     .astro-banner {
-        background: #FFFFFF;
-        color: #1C1917;
-        padding: 18px 24px;
-        border-radius: 10px;
-        margin-bottom: 18px;
-        border: 1px solid #DFD8C8;
+        position: relative;
+        background: linear-gradient(135deg, rgba(23, 33, 56, 0.85) 0%, rgba(13, 19, 33, 0.95) 100%);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid var(--card-border);
+        border-radius: 18px;
+        padding: 26px 32px;
+        margin-bottom: 24px;
+        box-shadow: 0 12px 35px -5px rgba(0, 0, 0, 0.5), 
+                    0 0 25px rgba(229, 184, 105, 0.08);
+        overflow: hidden;
     }
+
+    /* هالة ضوئية خافتة أعلى البانر */
+    .astro-banner::before {
+        content: "";
+        position: absolute;
+        top: -40%;
+        right: 15%;
+        width: 250px;
+        height: 250px;
+        background: radial-gradient(circle, rgba(229, 184, 105, 0.15) 0%, transparent 70%);
+        pointer-events: none;
+        border-radius: 50%;
+    }
+
     .astro-banner h1 {
-        font-family: 'Amiri', Georgia, serif;
-        color: #1E3A5F;
-        margin: 0;
-        font-size: 28px;
+        font-family: var(--font-title) !important;
+        font-size: 32px !important;
+        font-weight: 700 !important;
+        margin: 0 !important;
+        background: linear-gradient(135deg, #FFFFFF 10%, var(--starlight-gold) 60%, #F59E0B 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        letter-spacing: -0.5px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
     }
+
     .astro-banner p {
-        color: #FFFFFF; /* تم التعديل من الرمادي #57534E إلى الأبيض الناصع */
-        margin: 6px 0 0 0;
-        font-size: 13px;
+        color: var(--text-secondary) !important;
+        font-size: 14.5px !important;
+        margin: 8px 0 0 0 !important;
+        line-height: 1.7;
+        font-weight: 400;
     }
+
+    /* ---------------- 3. بطاقات المقاييس والإحصائيات (Metrics) ---------------- */
     div[data-testid="stMetric"] {
-        background-color: #FFFFFF;
-        border: 1px solid #DFD8C8;
-        border-radius: 8px;
-        padding: 12px 16px;
+        background: var(--card-bg) !important;
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border: 1px solid rgba(255, 255, 255, 0.08) !important;
+        border-radius: 14px !important;
+        padding: 16px 22px !important;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
     }
+
+    div[data-testid="stMetric"]:hover {
+        border-color: rgba(229, 184, 105, 0.45) !important;
+        transform: translateY(-3px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5), 0 0 20px rgba(229, 184, 105, 0.15);
+    }
+
+    div[data-testid="stMetric"] label {
+        color: var(--text-secondary) !important;
+        font-size: 13.5px !important;
+        font-weight: 500 !important;
+    }
+
+    div[data-testid="stMetric"] [data-testid="stMetricValue"] {
+        color: #FFFFFF !important;
+        font-size: 28px !important;
+        font-weight: 700 !important;
+        font-family: var(--font-main) !important;
+        text-shadow: 0 0 15px rgba(229, 184, 105, 0.2);
+    }
+
+    /* ---------------- 4. حقول الإدخال والتحكم (Forms & Inputs) ---------------- */
+    .stTextInput input, .stNumberInput input, .stDateInput input, .stTimeInput input {
+        background: rgba(13, 19, 33, 0.8) !important;
+        color: #FFFFFF !important;
+        border: 1px solid rgba(255, 255, 255, 0.12) !important;
+        border-radius: 10px !important;
+        padding: 10px 14px !important;
+        direction: rtl !important;
+        text-align: right !important;
+        font-family: var(--font-main) !important;
+        transition: all 0.25s ease;
+    }
+
+    .stTextInput input:focus, .stNumberInput input:focus {
+        border-color: var(--starlight-gold) !important;
+        box-shadow: 0 0 12px rgba(229, 184, 105, 0.3) !important;
+    }
+
+    div[data-baseweb="select"] > div {
+        background: rgba(13, 19, 33, 0.8) !important;
+        color: #FFFFFF !important;
+        border: 1px solid rgba(255, 255, 255, 0.12) !important;
+        border-radius: 10px !important;
+        direction: rtl !important;
+        text-align: right !important;
+    }
+
+    .stSelectbox label, .stTextInput label, .stDateInput label, .stRadio label {
+        color: var(--text-primary) !important;
+        font-weight: 500 !important;
+        font-size: 13.5px !important;
+    }
+
+    /* ---------------- 5. الأزرار التفاعلية (Interactive Buttons) ---------------- */
+    .stButton > button {
+        background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%) !important;
+        color: #070A11 !important;
+        font-weight: 700 !important;
+        font-family: var(--font-main) !important;
+        border: none !important;
+        border-radius: 10px !important;
+        padding: 10px 26px !important;
+        letter-spacing: 0.3px;
+        transition: all 0.3s ease !important;
+        box-shadow: 0 4px 15px rgba(217, 119, 6, 0.3) !important;
+    }
+
+    .stButton > button:hover {
+        transform: translateY(-2px) !important;
+        box-shadow: 0 6px 25px rgba(245, 158, 11, 0.5) !important;
+        background: linear-gradient(135deg, #FBBF24 0%, #E58614 100%) !important;
+    }
+
+    .stButton > button:active {
+        transform: translateY(0) !important;
+    }
+
+    /* ---------------- 6. القائمة الجانبية (Sidebar) ---------------- */
+    section[data-testid="stSidebar"] {
+        background: rgba(9, 14, 25, 0.92) !important;
+        backdrop-filter: blur(25px);
+        border-left: 1px solid rgba(255, 255, 255, 0.08) !important;
+        direction: rtl !important;
+        text-align: right !important;
+    }
+
+    /* ---------------- 7. شريط التمرير المخصص (Custom Scrollbar) ---------------- */
+    ::-webkit-scrollbar {
+        width: 7px;
+        height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+        background: #070A11;
+    }
+    ::-webkit-scrollbar-thumb {
+        background: #1E293B;
+        border-radius: 4px;
+        border: 1px solid rgba(229, 184, 105, 0.15);
+    }
+    ::-webkit-scrollbar-thumb:hover {
+        background: #334155;
+    }
+
+    /* ---------------- 8. وضع الطباعة ---------------- */
     @media print {
         section[data-testid="stSidebar"], .stButton, .stDownloadButton {
             display: none !important;
@@ -129,6 +292,18 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
+# ==============================================================================
+# عرض البانر مع الأيقونة الفلكية
+# ==============================================================================
+st.markdown(
+    """
+    <div class="astro-banner">
+        <h1>☉ رادار العرّاف — استرو رادار</h1>
+        <p>المنظومة الاستكشافية المتقدمة لتحليل المدارات والتوقعات الفلكية بأسلوب رقمي دقيق</p>
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
 # ==============================================================================
 # 2. قاعدة بيانات دول العالم ومدنها (محلية مدمجة داخل الكود بالكامل)
 # ==============================================================================
