@@ -1731,15 +1731,6 @@ def _render_df(df: pd.DataFrame) -> None:
 
 
 def main():
-    st.markdown(
-        """
-        <div class="astro-banner">
-            <h1>رادار العرّاف - تطوير استرو رادار</h1>
-            <p>استخراج الهيلاج والكدخداه · الأدلة المئة للبيوت الاثني عشر · تسيير الأدلة والعبور (±1 سنة) · تقرير قابل للطباعة</p>
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
 
     countries_list, cities_by_country, using_geonames = load_all_world_countries_and_cities()
     default_country_idx = next((i for i, c in enumerate(countries_list) if c["code"] == "SA"), 0)
