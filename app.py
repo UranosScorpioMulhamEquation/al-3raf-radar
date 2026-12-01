@@ -91,7 +91,7 @@ except Exception:
 # 1. إعدادات الصفحة والتصميم العربي الاحترافي (RTL - Cosmic Luxury UI)
 # ==============================================================================
 st.set_page_config(
-    page_title="رادار العرّاف | استرو رادار المطور",
+    page_title="رادار العرّاف الدولي - تطوير استرو رادار",
     page_icon="🪐",
     layout="wide",
     initial_sidebar_state="expanded",
@@ -249,6 +249,21 @@ st.markdown(
         margin-bottom: 4px;
     }
 
+    .mundane-box {
+        background: linear-gradient(135deg, rgba(16, 28, 48, 0.92) 0%, rgba(12, 20, 36, 0.96) 100%);
+        border: 1px solid rgba(56, 189, 248, 0.35);
+        border-radius: 16px;
+        padding: 20px 24px;
+        margin: 14px 0 18px 0;
+    }
+    .mundane-item {
+        background: rgba(7, 10, 17, 0.65);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 10px;
+        padding: 12px 14px;
+        margin-bottom: 10px;
+    }
+
     @media print {
         section[data-testid="stSidebar"], .stButton, .stDownloadButton { display: none !important; }
     }
@@ -260,9 +275,9 @@ st.markdown(
 st.markdown(
     """
     <div class="astro-banner">
-        <h1>☉ رادار العرّاف — النسخة المطورة (تطوير استرو رادار)</h1>
-        <p style="font-weight: 500; color: #E2E8F0; margin-bottom: 4px;">المنظومة الفلكية العربية والفارسية القديمة بدقة الثواني ومطالع البلد والاجتماع السابق</p>
-        <p style="font-size: 13px; color: #94A3B8;">الوقت الدقيق (ساعة:دقيقة:ثانية) • التسيير بالمطالع • القواطع الجيلية والعقدتان • 36 رصد عبور سنوي • الأدلة المئة</p>
+        <h1>☉ رادار العرّاف الدولي - تطوير استرو رادار (Swiss Ephemeris الدقيق)</h1>
+        <p style="font-weight: 500; color: #E2E8F0; margin-bottom: 4px;">المنظومة الفلكية العربية والفارسية القديمة والتنجيم الدولي بدقة الثواني ومطالع البلد لمدة 120 سنة</p>
+        <p style="font-size: 13px; color: #94A3B8;">الوقت الدقيق (HH:MM:SS) • التسيير بمطالع نايبود (120 سنة) • أهم 3 أحداث إيجابية و3 سلبية سنوياً • التنجيم الدولي للدول • الأدلة المئة</p>
     </div>
     """,
     unsafe_allow_html=True,
@@ -1489,7 +1504,7 @@ def extract_hyleg_and_alcocoden(chart: Dict) -> Dict:
                 "summary": f"{op['name_ar']} يقطع الكدخداه ({alc['name_ar']}) بـ{asp_a[0]} (جرم {asp_a[1]:.2f}°)",
             })
 
-    max_tasyir = 90
+    max_tasyir = 120
     hyleg_pts, hyleg_pt_labels = breakdown[alcocoden]
     hyleg_pt_str = "، ".join(hyleg_pt_labels) if hyleg_pt_labels else "رب البرج"
     alc_labels_str = "، ".join(alc_labels)
@@ -1623,7 +1638,7 @@ def extract_all_100_significators(chart: Dict, hyleg: Dict) -> List[Dict]:
         ("دليل المرؤوسين والعمال والموظفين التابعين", "البيت 6 · الصحة والمرض", 6, "سهم الخدم والأتباع", "الطالع + القمر - رأس السادس", norm_deg(asc + p_lon("Moon") - h_cusp(6)), None),
 
         # البيت 7 (7 أدلة)
-        ("دليل الزوج / الزوجة (القرين الأساسي)", "البيت 7 · الزواج والشراكات", 7, "سهم الزواج", "الطالع + الزهرة - زحل (أو الشمس للأنثى)", norm_deg(asc + p_lon("Venus") - p_lon("Saturn")) if gender == "ذكر" else norm_deg(asc + p_lon("Sun") - p_lon("Venus")), "Venus" if gender == "ذكر" else "Sun"),
+        ("دليل الزوج / الزوجة (القرين الأساسي أو المعاهدات الدولية)", "البيت 7 · الزواج والشراكات", 7, "سهم الزواج والشراكة", "الطالع + الزهرة - زحل (أو الشمس للأنثى والدولة)", norm_deg(asc + p_lon("Venus") - p_lon("Saturn")) if gender == "ذكر" else norm_deg(asc + p_lon("Sun") - p_lon("Venus")), "Venus" if gender == "ذكر" else "Sun"),
         ("دليل توقيت الزواج وعقد القران", "البيت 7 · الزواج والشراكات", 7, "سهم عقد النكاح", "رأس السابع + الزهرة - القمر", _lot_diff(h_cusp(7), p_lon("Venus"), p_lon("Moon"), diurnal), None),
         ("دليل استقرار الحياة الزوجية أو الخلاف والطلاق", "البيت 7 · الزواج والشراكات", 7, "سهم السابع (الغارب)", "درجة الطالع + 180°", dsc, None),
         ("دليل الشراكات التجارية والعقود والصفقات", "البيت 7 · الزواج والشراكات", 7, "سهم الشراكة", "رأس السابع + عطارد - المشتري", _lot_diff(h_cusp(7), p_lon("Mercury"), p_lon("Jupiter"), diurnal), "Mercury"),
@@ -1773,6 +1788,27 @@ DOMAIN_TEMPLATES = [
     ("pos_inheritance_partner_wealth", "positive", 22, 120, 58, "حصول على مال غير متوقع عبر ميراث أو شراكة أو تحسن مال الزوج", "أموال الشريك والمواريث", "سعادة دليل الثامن بعبور المشتري تمنح دعماً مالياً من الشريك أو استلام مستحقات وميراث."),
     ("pos_social_allies", "positive", 16, 120, 85, "دعم قوي من أصدقاء نافذين وتوسع مثمر في العلاقات الاجتماعية", "الأصدقاء والمجتمع", "نشاط البيت الحادي عشر يجمع حولك أوفياء وشفاعات تفتح أبواب الفرص والنجاح."),
     ("pos_victory_protection", "positive", 16, 120, 99, "انتصار على الخصوم وانكشاف المكائد وشفاء وتحصين روحي وصحي", "الحصانة والشفاء", "اتصال المشتري بدليل النجاة والصحة يبدد الأذى الخفي ويعيد العافية والسكينة."),
+]
+
+# قوالب التنجيم الدولي للدول (تعمل على مدى 1–120 سنة من تأسيس الدولة وتغطي الشعب والأمن والاقتصاد والمعيشة)
+MUNDANE_TEMPLATES = [
+    ("m_neg_people_unrest", "negative", 1, 120, 2, "احتقان شعبي وتراجع في الرضى العام وضغوط اجتماعية داخلية", "الشعب والرأي العام", "نحوسة تسيير الطالع والقمر (دليل العامة) تنذر باضطرابات اجتماعية أو مطالب معيشية متصاعدة لدى الشعب."),
+    ("m_neg_people_health", "negative", 1, 120, 42, "أزمات صحية عامة أو إجهاد مجتمعي وهجرة كفاءات للخارج", "الشعب والصحة العامة", "ضغط فلكي على دليل السادس والقمر يثير متاعب صحية عامة أو نزوحاً سكانياً وقلقاً في أوساط المواطنين."),
+    ("m_neg_security_border", "negative", 1, 120, 52, "توترات أمنية خارجية أو تهديدات حدودية واستنزاف دفاعي", "الأمن والسيادة", "تسيير السابع والمريخ وزحل نحو القواطع الجيلية يشير إلى احتكاكات حدودية أو أزمات أمنية وعسكرية خارجية."),
+    ("m_neg_security_internal", "negative", 1, 120, 95, "نشاط مكائد خفية واختراقات استخباراتية أو اضطراب أمني داخلي", "الأمن الداخلي والاستقرار", "اقتران النحوس بدليل الثاني عشر والسادس يكشف مؤامرات مستترة أو محاولات لزعزعة السلم والأمن الداخلي."),
+    ("m_neg_economy_recession", "negative", 1, 120, 8, "انكماش اقتصادي وتراجع في الإيرادات العامة أو ضغط على العملة", "الاقتصاد والمالية", "توتر البيت الثاني وسهم المال بعبور زحل/بلوتو ينذر بتباطؤ اقتصادي وتراجع في التدفقات الاستثمارية والاحتياطي."),
+    ("m_neg_economy_debt", "negative", 1, 120, 56, "تضخم المديونية السيادية وأعباء الفوائد أو عجز في الموازنة", "الاقتصاد والديون", "انفعال البيت الثامن (بيت الديون والمصارف) يحذر من أزمات تمويلية أو شروط ائتمانية صعبة تضغط على الخزانة."),
+    ("m_neg_living_cost", "negative", 1, 120, 14, "غلاء حاد في الأسعار وارتفاع كلفة المعيشة وتآكل القدرة الشرائية", "المعيشة والأسعار", "اقتران المريخ أو القواطع بدليل الكفاف والإنفاق العام يرفع أسعار الغذاء والوقود ويثقل كاهل الأسر."),
+    ("m_neg_living_housing", "negative", 1, 120, 32, "أزمة سكن وخدمات عامة أو تقلبات مناخية تضر بالزراعة والأرض", "المعيشة والأراضي والخدمات", "ضغط فلكي على البيت الرابع (أرض الدولة ومساكنها) يسبب أعطالاً في البنية التحتية أو شحاً في الموارد المعيشية."),
+
+    ("m_pos_people_unity", "positive", 1, 120, 7, "تلاحم شعبي وارتفاع الروح المعنوية الوطنية وتحسن الثقة العامة", "الشعب والرأي العام", "سعادة الطالع وسهم السعادة والقمر تبشر باستقرار اجتماعي ورضا شعبي وتكاتف مجتمعي مثمر."),
+    ("m_pos_people_welfare", "positive", 1, 120, 84, "ازدهار برامج الرعاية الاجتماعية والتعليمية ونهضة ثقافية للشعب", "الشعب والتنمية", "دعم المشتري والزهرة للبيت الحادي عشر والتاسع يرفع مستوى التعليم والصحة ويكرم الكفاءات الوطنية."),
+    ("m_pos_security_peace", "positive", 1, 120, 99, "استتباب الأمن الداخلي وردع الأخطار وكشف المؤامرات قبل وقوعها", "الأمن والاستقرار", "تحصّن دليل الحادي عشر والثاني عشر بعبور السعود يفرض هيبة أمنية هادئة ويصون الاستقرار العام للدولة."),
+    ("m_pos_security_alliances", "positive", 1, 120, 77, "اتفاقيات سلام ومعاهدات دفاعية وتوازن استراتيجي يصون الحدود", "الأمن والدبلوماسية", "اتصال الشمس والمشتري بوسط السماء والسابع يعزز مكانة الدولة دولياً ويثمر تحالفات تحفظ السيادة والأمان."),
+    ("m_pos_economy_boom", "positive", 1, 120, 15, "نمو اقتصادي قوي وتدفق استثمارات كبرى وازدهار الأسواق", "الاقتصاد والمالية", "اتصال السعود بسهم النعمة والمال والبيت الثاني يفتح دورة رواج تجاري وتحسن مؤشرات الناتج المحلي والعملة."),
+    ("m_pos_economy_revenue", "positive", 1, 120, 86, "فائض مالي وتوسع في المشاريع الإنتاجية والصناعية الوطنية", "الاقتصاد والإنتاج", "سعادة دليل العاشر والحادي عشر تبشر بنهضة صناعية وتصديرية وعوائد مجزية ترفد الخزينة العامة."),
+    ("m_pos_living_prosperity", "positive", 1, 120, 32, "وفرة في الغذاء والسلع وتحسن في جودة السكن والخدمات العامة", "المعيشة والرفاهية", "اتصال المشتري والزهرة بالبيت الرابع والقمر يجلب خصباً زراعياً وتطويراً في الإسكان والمرافق الحيوية."),
+    ("m_pos_living_income", "positive", 1, 120, 79, "تحسن ملموس في مستوى معيشة الأسر وزيادة الأجور وتوفر الوظائف", "المعيشة والدخل", "تظافر دلالات العاشر والثاني يدعم القوة الشرائية للمواطنين ويوسع فرص العمل الكريم والاستقرار المعيشي."),
 ]
 
 
@@ -2136,6 +2172,8 @@ def _build_yearly_best_events(chart: Dict, hyleg: Dict, sigs: List[Dict], annual
     rate = chart.get("tasyir_rate", NAIBOD_RATE)
     lat = chart["lat"]
     eps = chart["eps"]
+    is_state = chart.get("gender") == "دولة"
+    templates = MUNDANE_TEMPLATES if is_state else DOMAIN_TEMPLATES
 
     for ann in annuals:
         age = ann["age"]
@@ -2163,7 +2201,7 @@ def _build_yearly_best_events(chart: Dict, hyleg: Dict, sigs: List[Dict], annual
 
         pos_cands = []
         neg_cands = []
-        for tpl in DOMAIN_TEMPLATES:
+        for tpl in templates:
             if not (tpl[2] <= age <= tpl[3]):
                 continue
             sig = sigs[tpl[4] - 1]
@@ -2176,23 +2214,36 @@ def _build_yearly_best_events(chart: Dict, hyleg: Dict, sigs: List[Dict], annual
         pos_cands.sort(key=lambda c: (c["score"], c["hit_count"], -c["sig_index"]), reverse=True)
         neg_cands.sort(key=lambda c: (c["score"], c["hit_count"], -c["sig_index"]), reverse=True)
 
-        best_good = pos_cands[0]
-        second_good = pos_cands[1] if len(pos_cands) > 1 else None
-        good_pct = _likelihood_pct(best_good["score"], second_good["score"] if second_good else None)
+        top_good = pos_cands[:3]
+        top_bad = neg_cands[:3]
+        for rank_idx, ev in enumerate(top_good):
+            ref_score = top_good[rank_idx + 1]["score"] if rank_idx + 1 < len(top_good) else None
+            ev["rank"] = rank_idx + 1
+            ev["prob_pct"] = _likelihood_pct(ev["score"], ref_score)
+        for rank_idx, ev in enumerate(top_bad):
+            ref_score = top_bad[rank_idx + 1]["score"] if rank_idx + 1 < len(top_bad) else None
+            ev["rank"] = rank_idx + 1
+            ev["prob_pct"] = _likelihood_pct(ev["score"], ref_score)
 
-        best_bad = neg_cands[0]
-        second_bad = neg_cands[1] if len(neg_cands) > 1 else None
-        bad_pct = _likelihood_pct(best_bad["score"], second_bad["score"] if second_bad else None)
+        best_good = top_good[0]
+        second_good = top_good[1] if len(top_good) > 1 else None
+        good_pct = best_good["prob_pct"]
 
-        for alert in best_bad["hyleg_alerts"]:
-            if alert not in year_cutters:
-                year_cutters.append(alert)
+        best_bad = top_bad[0]
+        second_bad = top_bad[1] if len(top_bad) > 1 else None
+        bad_pct = best_bad["prob_pct"]
+
+        for b_ev in top_bad:
+            for alert in b_ev["hyleg_alerts"]:
+                if alert not in year_cutters:
+                    year_cutters.append(alert)
 
         outer_transit_hits = []
-        for src in (best_bad["tasyir_ev"], best_bad["transit_ev"], best_good["tasyir_ev"], best_good["transit_ev"]):
-            for nm in outer_names:
-                if nm in src and nm not in outer_transit_hits:
-                    outer_transit_hits.append(nm)
+        for ev in top_bad + top_good:
+            for src in (ev["tasyir_ev"], ev["transit_ev"]):
+                for nm in outer_names:
+                    if nm in src and nm not in outer_transit_hits:
+                        outer_transit_hits.append(nm)
 
         good_reason = (
             f"رجّحته القوة الفلكية ({best_good['score']} نقطة / {good_pct}%) متقدماً على «{second_good['title']}» ({second_good['score']} نقطة)"
@@ -2216,11 +2267,13 @@ def _build_yearly_best_events(chart: Dict, hyleg: Dict, sigs: List[Dict], annual
                 "prof_label": f"البيت {prof_house}",
                 "best_good": best_good,
                 "second_good": second_good,
+                "top_good": top_good,
                 "good_prob_pct": good_pct,
                 "good_reason": good_reason,
                 "good_candidates_count": len(pos_cands),
                 "best_bad": best_bad,
                 "second_bad": second_bad,
+                "top_bad": top_bad,
                 "bad_prob_pct": bad_pct,
                 "bad_reason": bad_reason,
                 "bad_candidates_count": len(neg_cands),
@@ -2232,13 +2285,92 @@ def _build_yearly_best_events(chart: Dict, hyleg: Dict, sigs: List[Dict], annual
     return timeline
 
 
+def extract_mundane_international_summary(chart: Dict, hyleg: Dict, sigs: List[Dict], yearly_timeline: List[Dict]) -> Optional[Dict]:
+    """استخراج خلاصة التنجيم الدولي (أهم 3 أحداث سلبية + أهم 3 أحداث إيجابية تخص الشعب والأمن والاقتصاد والمعيشة)."""
+    if chart.get("gender") != "دولة":
+        return None
+
+    pl = chart["planets"]
+    moon = pl["Moon"]
+    sun = pl["Sun"]
+    mars = pl["Mars"]
+    saturn = pl["Saturn"]
+    jupiter = pl["Jupiter"]
+    venus = pl["Venus"]
+
+    peak_neg_people = max(yearly_timeline, key=lambda y: max([e["score"] for e in y["top_bad"] if "الشعب" in e["category"]] or [0.0]))
+    peak_neg_sec = max(yearly_timeline, key=lambda y: max([e["score"] for e in y["top_bad"] if "الأمن" in e["category"]] or [0.0]))
+    peak_neg_econ = max(yearly_timeline, key=lambda y: max([e["score"] for e in y["top_bad"] if "الاقتصاد" in e["category"] or "المعيشة" in e["category"]] or [0.0]))
+
+    peak_pos_people = max(yearly_timeline, key=lambda y: max([e["score"] for e in y["top_good"] if "الشعب" in e["category"]] or [0.0]))
+    peak_pos_sec = max(yearly_timeline, key=lambda y: max([e["score"] for e in y["top_good"] if "الأمن" in e["category"]] or [0.0]))
+    peak_pos_econ = max(yearly_timeline, key=lambda y: max([e["score"] for e in y["top_good"] if "الاقتصاد" in e["category"] or "المعيشة" in e["category"]] or [0.0]))
+
+    neg_candidates = [
+        (
+            round(max(2.0, 5.5 - moon["dig_score"] * 0.4 + peak_neg_people["best_bad"]["score"] * 0.25), 2),
+            "الشعب والأحوال الاجتماعية العامة",
+            f"تقلبات في مزاج الرأي العام وضغط على الخدمات الأهلية وهجرة بعض الكفاءات عند انفعال القمر ({moon['formatted']}) في البيت {moon['house']}.",
+            f"سنة الذروة التحذيرية: عمر الدولة {peak_neg_people['age']} ({peak_neg_people['year']} م) · دليل العامة ({hyleg['hyleg_name']})",
+        ),
+        (
+            round(max(2.0, 5.8 - mars["dig_score"] * 0.3 - saturn["dig_score"] * 0.3 + peak_neg_sec["best_bad"]["score"] * 0.25), 2),
+            "الأمن والاستقرار والحدود والمكائد الخفية",
+            f"مخاطر احتكاكات حدودية أو اضطرابات أمنية ومكائد مستترة تستدعي اليقظة الدفاعية لتموضع المريخ (ب{mars['house']}) وزحل (ب{saturn['house']}).",
+            f"سنة الذروة الأمنية: عمر الدولة {peak_neg_sec['age']} ({peak_neg_sec['year']} م) · {peak_neg_sec['best_bad']['transit_ev']}",
+        ),
+        (
+            round(max(2.0, 5.4 - jupiter["dig_score"] * 0.25 + peak_neg_econ["best_bad"]["score"] * 0.25), 2),
+            "الاقتصاد وغلاء المعيشة والأسعار",
+            f"موجات تضخم وارتفاع تكاليف المعيشة والغذاء والديون السيادية تضغط على الطبقة الوسطى وأسواق المال (سهم المال في البيت {sigs[7]['lot_house']}).",
+            f"سنة الاختبار الاقتصادي والمعيشي: عمر الدولة {peak_neg_econ['age']} ({peak_neg_econ['year']} م) · {peak_neg_econ['best_bad']['tasyir_ev']}",
+        ),
+    ]
+    neg_candidates.sort(key=lambda x: x[0], reverse=True)
+
+    pos_candidates = [
+        (
+            round(max(2.0, 5.4 + moon["dig_score"] * 0.35 + venus["dig_score"] * 0.25 + peak_pos_people["best_good"]["score"] * 0.25), 2),
+            "حالة الشعب والتماسك الاجتماعي والنهضة المدنية",
+            f"تنامي التلاحم الوطني وتحسن التعليم والصحة العامة ومستوى الرفاه المجتمعي بدعم القمر (ب{moon['house']}) وسهم السعادة (ب{chart['lots']['سهم السعادة']['house']}).",
+            f"ذروة الازدهار الشعبي: عمر الدولة {peak_pos_people['age']} ({peak_pos_people['year']} م) · {peak_pos_people['best_good']['tasyir_ev']}",
+        ),
+        (
+            round(max(2.0, 5.5 + sun["dig_score"] * 0.3 + jupiter["dig_score"] * 0.25 + peak_pos_sec["best_good"]["score"] * 0.25), 2),
+            "الأمان والاستقرار السيادي والتحالفات الدولية",
+            f"ترسّخ الأمان الداخلي وردع المخاطر وبناء معاهدات سلام وتوازن إقليمي رصين (الشمس ب{sun['house']} · الكدخداه {hyleg['alcocoden_name']}).",
+            f"ذروة الاستقرار الأمني: عمر الدولة {peak_pos_sec['age']} ({peak_pos_sec['year']} م) · {peak_pos_sec['best_good']['transit_ev']}",
+        ),
+        (
+            round(max(2.0, 5.7 + jupiter["dig_score"] * 0.35 + venus["dig_score"] * 0.25 + peak_pos_econ["best_good"]["score"] * 0.25), 2),
+            "الوضع الاقتصادي والمعيشة والرخاء العام",
+            f"انفراجة مالية وتوسع استثماري واستقرار في الأسعار ووفرة السلع والمساكن بدعم المشتري (ب{jupiter['house']}) والزهرة (ب{venus['house']}).",
+            f"ذروة النمو الاقتصادي والمعيشي: عمر الدولة {peak_pos_econ['age']} ({peak_pos_econ['year']} م) · {peak_pos_econ['best_good']['tasyir_ev']}",
+        ),
+    ]
+    pos_candidates.sort(key=lambda x: x[0], reverse=True)
+
+    return {
+        "neg_events": [
+            {"rank": i + 1, "score": sc, "domain": dom, "detail": det, "evidence": evd}
+            for i, (sc, dom, det, evd) in enumerate(neg_candidates)
+        ],
+        "pos_events": [
+            {"rank": i + 1, "score": sc, "domain": dom, "detail": det, "evidence": evd}
+            for i, (sc, dom, det, evd) in enumerate(pos_candidates)
+        ],
+    }
+
+
 def run_forecast_analysis(chart: Dict, hyleg: Dict, sigs: List[Dict], horizon_years: Optional[int] = None) -> Dict:
-    target_years = max(1, int(horizon_years or 90))
+    target_years = max(1, int(horizon_years or 120))
     annuals = _compute_annual_transits(chart, target_years)
     yearly_timeline = _build_yearly_best_events(chart, hyleg, sigs, annuals)
+    mundane_summary = extract_mundane_international_summary(chart, hyleg, sigs, yearly_timeline)
     return {
         "target_years": target_years,
         "yearly_timeline": yearly_timeline,
+        "mundane_summary": mundane_summary,
     }
 
 
@@ -2283,17 +2415,23 @@ def build_printable_html(chart: Dict, hyleg: Dict, sigs: List[Dict], forecast: D
         for k, v in chart["lots"].items()
     )
 
+    def _fmt_top3_html(events: List[Dict], accent: str) -> str:
+        items = []
+        for idx_e, ev in enumerate(events[:3], start=1):
+            items.append(
+                f"<div style='margin-bottom:6px;padding-bottom:4px;border-bottom:1px dashed #E5DFD3;'>"
+                f"<strong style='color:{accent};'>{idx_e}. {html.escape(ev['title'])}</strong> "
+                f"<small>({ev.get('prob_pct', 75)}% · {ev['score']} ن)</small><br>"
+                f"<small>تسيير: {html.escape(ev['tasyir_ev'])} | عبور: {html.escape(ev['transit_ev'])}</small>"
+                f"</div>"
+            )
+        return "".join(items)
+
     yearly_rows = "".join(
         f"<tr>"
-        f"<td><strong>عمر {y['age']}</strong><br>{y['year']} م (عودة الشمس: {y['sr_date']})<br><small>{html.escape(y['prof_label'])} · {html.escape(y['stage'])}</small></td>"
-        f"<td><strong style='color:#065F46;'>{html.escape(y['best_good']['title'])}</strong>"
-        f"<br><small>الترجيح: {y['good_prob_pct']}% · تسيير: {html.escape(y['best_good']['tasyir_ev'])} · عبور: {html.escape(y['best_good']['transit_ev'])}</small>"
-        + (f"<br><small>المرشح الثاني: {html.escape(y['second_good']['title'])} ({y['second_good']['score']} ن)</small>" if y["second_good"] else "")
-        + "</td>"
-        f"<td><strong style='color:#991B1B;'>{html.escape(y['best_bad']['title'])}</strong>"
-        f"<br><small>الترجيح: {y['bad_prob_pct']}% · تسيير: {html.escape(y['best_bad']['tasyir_ev'])} · عبور: {html.escape(y['best_bad']['transit_ev'])}</small>"
-        + (f"<br><small>المرشح الثاني: {html.escape(y['second_bad']['title'])} ({y['second_bad']['score']} ن)</small>" if y["second_bad"] else "")
-        + "</td>"
+        f"<td><strong>سنة {y['age']}</strong><br>{y['year']} م (عودة الشمس: {y['sr_date']})<br><small>{html.escape(y['prof_label'])} · {html.escape(y['stage'])}</small></td>"
+        f"<td>{_fmt_top3_html(y.get('top_good', [y['best_good']]), '#065F46')}</td>"
+        f"<td>{_fmt_top3_html(y.get('top_bad', [y['best_bad']]), '#991B1B')}</td>"
         f"<td><small>{html.escape(' | '.join(y['year_hyleg_cutters'])) if y['year_hyleg_cutters'] else ('نشاط جيلي: ' + '، '.join(y['outer_active']) if y['outer_active'] else '—')}</small></td>"
         f"</tr>"
         for y in forecast.get("yearly_timeline", [])
@@ -2307,12 +2445,43 @@ def build_printable_html(chart: Dict, hyleg: Dict, sigs: List[Dict], forecast: D
         for s in sigs
     )
 
-    total_yrs = forecast.get("target_years", 90)
+    mundane_block = ""
+    ms = forecast.get("mundane_summary")
+    if ms:
+        m_pos_rows = "".join(
+            f"<li><strong style='color:#065F46;'>{e['rank']}. {html.escape(e['domain'])} (قوة {e['score']}):</strong> "
+            f"{html.escape(e['detail'])} <br><small style='color:#57534E;'>{html.escape(e['evidence'])}</small></li>"
+            for e in ms["pos_events"]
+        )
+        m_neg_rows = "".join(
+            f"<li><strong style='color:#991B1B;'>{e['rank']}. {html.escape(e['domain'])} (شدة {e['score']}):</strong> "
+            f"{html.escape(e['detail'])} <br><small style='color:#57534E;'>{html.escape(e['evidence'])}</small></li>"
+            for e in ms["neg_events"]
+        )
+        mundane_block = f"""
+        <h2>قسم تفسير التنجيم الدولي (الدولة: الشعب والأمن والاقتصاد والمعيشة)</h2>
+        <table>
+          <thead>
+            <tr>
+              <th style="width:50%;color:#065F46;">أهم 3 أحداث ودلالات إيجابية (حالة الشعب · الأمان · المعيشة · الاقتصاد)</th>
+              <th style="width:50%;color:#991B1B;">أهم 3 أحداث ودلالات سلبية (الشعب · الأمن · الاقتصاد · المعيشة)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><ol style="margin:4px 16px;padding:0;line-height:1.65;">{m_pos_rows}</ol></td>
+              <td><ol style="margin:4px 16px;padding:0;line-height:1.65;">{m_neg_rows}</ol></td>
+            </tr>
+          </tbody>
+        </table>
+        """
+
+    total_yrs = forecast.get("target_years", 120)
     return f"""<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<title>رادار العرّاف المطور — {html.escape(chart['name'])}</title>
+<title>رادار العرّاف الدولي - تطوير استرو رادار — {html.escape(chart['name'])}</title>
 <style>
 body {{ font-family: Tahoma, Arial, sans-serif; direction: rtl; color: #1C1917; margin: 24px; line-height: 1.55; font-size: 12px; }}
 h1 {{ color: #1E3A5F; border-bottom: 2px solid #1E3A5F; padding-bottom: 8px; font-size: 20px; }}
@@ -2328,10 +2497,11 @@ button {{ background: #1E3A5F; color: #fff; border: none; padding: 8px 16px; bor
 </head>
 <body>
 <button onclick="window.print()">طباعة التقرير الفلكي الكامل (PDF / طابعة)</button>
-<h1>رادار العرّاف — التقرير الفلكي الاستشاري المطور (Swiss Ephemeris)</h1>
-<p><strong>الاسم:</strong> {html.escape(chart['name'])} | <strong>الجنس:</strong> {html.escape(chart['gender'])} | <strong>تاريخ الميلاد:</strong> {chart['birth_date']} | <strong>الموقع:</strong> {html.escape(chart['country_name'])} - {html.escape(chart['city_name'])} ({chart['lat']:.4f}, {chart['lon']:.4f}) | <strong>الوقت:</strong> {html.escape(chart['time_display'])}</p>
+<h1>رادار العرّاف الدولي - تطوير استرو رادار (التقرير الفلكي الكامل · Swiss Ephemeris)</h1>
+<p><strong>الاسم / الكيان:</strong> {html.escape(chart['name'])} | <strong>الجنس / الفئة:</strong> {html.escape(chart['gender'])} | <strong>تاريخ الميلاد / التأسيس:</strong> {chart['birth_date']} | <strong>الموقع:</strong> {html.escape(chart['country_name'])} - {html.escape(chart['city_name'])} ({chart['lat']:.4f}, {chart['lon']:.4f}) | <strong>الوقت:</strong> {html.escape(chart['time_display'])}</p>
 <p><strong>الطالع:</strong> {html.escape(format_deg_min_sec(chart['asc']))} ({'نهارية' if chart['is_diurnal'] else 'ليلية'} · ارتفاع الشمس {chart['sun_alt']}°) | <strong>الهيلاج:</strong> {html.escape(hyleg['hyleg_name'])} ({html.escape(hyleg['hyleg_formatted'])}) | <strong>الكدخداه:</strong> {html.escape(hyleg['alcocoden_name'])} | <strong>مفتاح التسيير:</strong> نايبود الدقيق ({NAIBOD_RATE:.6f}°/سنة بمطالع البلد)</p>
 <p><small><strong>منهجية الكدخداه:</strong> {html.escape(hyleg['mechanism_ar'])} — {html.escape(' | '.join(hyleg['observations']))}</small></p>
+{mundane_block}
 <h2>أولاً: دائرة البروج (كل برج بيت)</h2>
 <div class="wheel-wrap">{wheel_svg}</div>
 <h2>ثانياً: الكواكب السبعة والكواكب الجيلية والعقدتان والأسهم</h2>
@@ -2343,8 +2513,8 @@ button {{ background: #1E3A5F; color: #fff; border: none; padding: 8px 16px; bor
 <h3>قواطع الهيلاج والكدخداه المرصودة في الأصل</h3>
 <table><thead><tr><th>القاطع الجيلي</th><th>المتضرر</th><th>الاتصال والدرجة</th><th>درجة القوة والأثر</th></tr></thead><tbody>{cutter_rows}</tbody></table>
 <table><thead><tr><th>السهم</th><th>الموقع</th><th>البيت</th><th>المعادلة</th></tr></thead><tbody>{lot_rows}</tbody></table>
-<h2>ثالثاً: السجل السنوي الشامل لتسيير المطالع والعبور (1 – {total_yrs} سنة)</h2>
-<table><thead><tr><th>السنة والعمر</th><th>أهم حدث جيد في السنة (الأكثر ترجيحاً)</th><th>أهم خبر سيئ في السنة (الأكثر ترجيحاً)</th><th>قواطع الهيلاج والجيلية</th></tr></thead><tbody>{yearly_rows}</tbody></table>
+<h2>ثالثاً: السجل السنوي الشامل لتسيير المطالع والعبور (1 – {total_yrs} سنة · أهم 3 إيجابية و3 سلبية سنوياً)</h2>
+<table><thead><tr><th>السنة والعمر</th><th>أهم 3 أحداث إيجابية في السنة</th><th>أهم 3 أحداث سلبية في السنة</th><th>قواطع الهيلاج والجيلية</th></tr></thead><tbody>{yearly_rows}</tbody></table>
 <h2>رابعاً: الأدلة الكاملة للخارطة الميلادية (100 دليل)</h2>
 <table><thead><tr><th>#</th><th>الدليل</th><th>البيت</th><th>الكوكب المختص</th><th>رب البيت</th><th>السهم المرافق</th><th>الحظوظ والحكم</th></tr></thead><tbody>{sig_rows}</tbody></table>
 </body>
@@ -2366,11 +2536,13 @@ def main():
     default_country_idx = next((i for i, c in enumerate(countries_list) if c["code"] == "SA"), 0)
 
     with st.sidebar:
-        st.header("معطيات الخارطة الميلادية")
-        name = st.text_input("الاسم الكامل", value="جديد")
-        gender = st.radio("الجنس", options=["ذكر", "أنثى"], horizontal=True)
+        st.header("معطيات الخارطة الميلادية / الدولية")
+        name = st.text_input("الاسم الكامل / اسم الدولة", value="أحمد بن عبد الله")
+        gender = st.radio("الجنس", options=["ذكر", "أنثى", "دولة"], horizontal=True)
+        if gender == "دولة":
+            st.caption("تم تفعيل وضع التنجيم الدولي للدول: أدخل تاريخ تأسيس الدولة أو إعلان استقلالها لتحليل الشعب والأمن والاقتصاد والمعيشة.")
         birth_date = st.date_input(
-            "تاريخ الميلاد",
+            "تاريخ الميلاد / تأسيس الدولة",
             value=datetime.date(1990, 5, 15),
             min_value=datetime.date(1900, 1, 1),
             max_value=datetime.date(2035, 12, 31),
@@ -2482,8 +2654,8 @@ def main():
             st.slider(
                 "نطاق سنوات التسيير والعبور (سنة)",
                 min_value=10,
-                max_value=90,
-                value=90,
+                max_value=120,
+                value=120,
                 step=5,
             )
         )
@@ -2506,7 +2678,36 @@ def main():
         )
         st.markdown(f'<div style="margin-bottom:10px;">{badges}</div>', unsafe_allow_html=True)
 
-    tab1, tab2, tab3, tab4 = st.tabs(["الخارطة والهيلاج", "الأدلة المئة (100)", "تسيير الأدلة والعبور", "التقرير القابل للطباعة"])
+    ms = forecast.get("mundane_summary")
+    if ms:
+        pos_items_html = "".join(
+            f"""<div class="mundane-item">
+            <div style="color:#34D399;font-weight:700;font-size:14.5px;">✦ {e['rank']}. {html.escape(e['domain'])} (قوة {e['score']})</div>
+            <div style="color:#E2E8F0;font-size:13px;margin-top:4px;">{html.escape(e['detail'])}</div>
+            <div style="color:#94A3B8;font-size:12px;margin-top:3px;">{html.escape(e['evidence'])}</div>
+            </div>"""
+            for e in ms["pos_events"]
+        )
+        neg_items_html = "".join(
+            f"""<div class="mundane-item">
+            <div style="color:#F87171;font-weight:700;font-size:14.5px;">⚠ {e['rank']}. {html.escape(e['domain'])} (شدة {e['score']})</div>
+            <div style="color:#E2E8F0;font-size:13px;margin-top:4px;">{html.escape(e['detail'])}</div>
+            <div style="color:#94A3B8;font-size:12px;margin-top:3px;">{html.escape(e['evidence'])}</div>
+            </div>"""
+            for e in ms["neg_events"]
+        )
+        st.markdown(
+            f"""<div class="mundane-box">
+            <div style="font-size:18px;font-weight:700;color:#38BDF8;margin-bottom:10px;">🌐 قسم تفسير التنجيم الدولي للدولة: {html.escape(chart['name'])} (حالة الشعب · الأمن · الاقتصاد · المعيشة)</div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;">
+              <div><div style="color:#34D399;font-weight:700;margin-bottom:8px;">أهم 3 أحداث إيجابية للدولة (الشعب + الأمان + المعيشة + الاقتصاد)</div>{pos_items_html}</div>
+              <div><div style="color:#F87171;font-weight:700;margin-bottom:8px;">أهم 3 أحداث سلبية للدولة (الشعب + الأمن + الاقتصاد + المعيشة)</div>{neg_items_html}</div>
+            </div>
+            </div>""",
+            unsafe_allow_html=True,
+        )
+
+    tab1, tab2, tab3, tab4 = st.tabs(["الخارطة والهيلاج", "الأدلة المئة (100)", "تسيير 120 سنة والعبور", "التقرير القابل للطباعة"])
 
     with tab1:
         col_w, col_t = st.columns([5, 7])
@@ -2608,11 +2809,11 @@ def main():
 
     with tab3:
         yearly_list = forecast.get("yearly_timeline", [])
-        total_yrs = forecast.get("target_years", 90)
-        st.subheader(f"السجل السنوي الشامل لتسيير المطالع بمفتاح نايبود والعبور (1 – {total_yrs} سنة)")
+        total_yrs = forecast.get("target_years", 120)
+        st.subheader(f"السجل السنوي الشامل لتسيير المطالع بمفتاح نايبود والعبور (1 – {total_yrs} سنة · 3 إيجابية + 3 سلبية/سنة)")
         st.caption(
             "يحتسب النظام في كل سنة تسيير مطالع البلد (Oblique Ascension) مع مسح العبور الفلكي بـ 36 رصداً سنوياً بين عودتي الشمس "
-            "(بما فيها القواطع الجيلية أورانوس ونبتون وبلوتو وتسيير الهيلاج نفسه)."
+            "لإبراز أهم 3 أحداث إيجابية وأهم 3 أحداث سلبية في كل سنة ابتداءً من تاريخ الميلاد/التأسيس."
         )
 
         if yearly_list:
@@ -2623,13 +2824,13 @@ def main():
             ym1, ym2, ym3, ym4 = st.columns(4)
             ym1.metric("إجمالي سنوات الرصد", f"{len(yearly_list)} سنة", f"حتى عام {yearly_list[-1]['year']} م")
             ym2.metric("سنوات قواطع الهيلاج/الجيلية", f"{cutter_years_cnt} سنة", "تأثير أورانوس/نبتون/بلوتو")
-            ym3.metric("أقوى سنة إيجابية", f"عمر {top_good_yr['age']} ({top_good_yr['year']} م)", f"ترجيح {top_good_yr['good_prob_pct']}%")
-            ym4.metric("أشد سنة تحذيراً", f"عمر {top_bad_yr['age']} ({top_bad_yr['year']} م)", f"ترجيح {top_bad_yr['bad_prob_pct']}%")
+            ym3.metric("أقوى سنة إيجابية", f"سنة {top_good_yr['age']} ({top_good_yr['year']} م)", f"ترجيح {top_good_yr['good_prob_pct']}%")
+            ym4.metric("أشد سنة تحذيراً", f"سنة {top_bad_yr['age']} ({top_bad_yr['year']} م)", f"ترجيح {top_bad_yr['bad_prob_pct']}%")
 
             fc1, fc2, fc3 = st.columns([2, 2, 2])
             with fc1:
                 stages_avail = ["جميع المراحل"] + list(dict.fromkeys(y["stage"] for y in yearly_list))
-                stage_pick = st.selectbox("تصفية حسب المرحلة العمرية", options=stages_avail)
+                stage_pick = st.selectbox("تصفية حسب المرحلة الزمنية", options=stages_avail)
             with fc2:
                 year_search = st.text_input("بحث في السجل السنوي (حدث، كوكب، سنة)", value="")
             with fc3:
@@ -2643,64 +2844,55 @@ def main():
                     not year_search.strip()
                     or year_search.strip() in str(y["year"])
                     or year_search.strip() in str(y["age"])
-                    or year_search.strip() in y["best_good"]["title"]
-                    or year_search.strip() in y["best_bad"]["title"]
-                    or year_search.strip() in y["best_good"]["tasyir_ev"]
-                    or year_search.strip() in y["best_good"]["transit_ev"]
-                    or year_search.strip() in y["best_bad"]["tasyir_ev"]
-                    or year_search.strip() in y["best_bad"]["transit_ev"]
+                    or any(year_search.strip() in e["title"] or year_search.strip() in e["tasyir_ev"] or year_search.strip() in e["transit_ev"] for e in y["top_good"] + y["top_bad"])
                     or any(year_search.strip() in c for c in y["year_hyleg_cutters"])
                 )
             ]
 
             if filtered_years:
                 inspected = st.selectbox(
-                    "فحص تفاصيل سنة محددة (الأهم والأكثر ترجيحاً + المرشح الثاني)",
+                    "فحص تفاصيل سنة محددة (أهم 3 أحداث إيجابية + أهم 3 أحداث سلبية)",
                     options=filtered_years,
-                    format_func=lambda y: f"عمر {y['age']} سنة ({y['year']} م) — جيد: {y['best_good']['title'][:32]} | سيئ: {y['best_bad']['title'][:32]}",
+                    format_func=lambda y: f"سنة {y['age']} ({y['year']} م) — جيد: {y['best_good']['title'][:30]} | سيئ: {y['best_bad']['title'][:30]}",
                 )
                 cg, cb = st.columns(2)
                 with cg:
-                    sg_txt = (
-                        f"<strong>المرشح الثاني عند التعدد:</strong> {html.escape(inspected['second_good']['title'])} ({inspected['second_good']['score']} نقطة)"
-                        if inspected["second_good"]
-                        else "لا يوجد بديل منافس قريب"
+                    good_blocks = "".join(
+                        f"""<div style="margin-bottom:10px;padding-bottom:8px;border-bottom:1px dashed rgba(255,255,255,0.12);">
+                        <div style="font-size:15px;font-weight:700;color:#F8FAFC;">{idx_g}. {html.escape(ev['title'])} <span style="color:#34D399;font-size:12.5px;">({ev['prob_pct']}% · {ev['score']} ن)</span></div>
+                        <div style="font-size:12.5px;color:#CBD5E1;line-height:1.65;">
+                        <strong>الدلالة:</strong> {html.escape(ev['desc'])}<br>
+                        <strong>التسيير والعبور:</strong> {html.escape(ev['tasyir_ev'])} · {html.escape(ev['transit_ev'])}
+                        </div></div>"""
+                        for idx_g, ev in enumerate(inspected["top_good"], start=1)
                     )
                     st.markdown(
                         f"""<div class="year-card year-card-good">
-                        <div style="color:#34D399;font-weight:700;font-size:15px;margin-bottom:6px;">✦ أهم حدث جيد في عمر {inspected['age']} ({inspected['year']} م) · ترجيح {inspected['good_prob_pct']}%</div>
-                        <div style="font-size:16px;font-weight:700;color:#F8FAFC;margin-bottom:6px;">{html.escape(inspected['best_good']['title'])}</div>
-                        <div style="font-size:13px;color:#CBD5E1;line-height:1.7;">
-                        <strong>التفسير:</strong> {html.escape(inspected['best_good']['desc'])}<br>
-                        <strong>سبب الترجيح:</strong> {html.escape(inspected['good_reason'])}<br>
-                        <strong>التسيير:</strong> {html.escape(inspected['best_good']['tasyir_ev'])}<br>
-                        <strong>العبور:</strong> {html.escape(inspected['best_good']['transit_ev'])}<br>
-                        {sg_txt}
-                        </div></div>""",
+                        <div style="color:#34D399;font-weight:700;font-size:15.5px;margin-bottom:8px;">✦ أهم 3 أحداث إيجابية في سنة {inspected['age']} ({inspected['year']} م)</div>
+                        {good_blocks}
+                        </div>""",
                         unsafe_allow_html=True,
                     )
                 with cb:
-                    sb_txt = (
-                        f"<strong>المرشح الثاني عند التعدد:</strong> {html.escape(inspected['second_bad']['title'])} ({inspected['second_bad']['score']} نقطة)"
-                        if inspected["second_bad"]
-                        else "لا يوجد بديل منافس قريب"
-                    )
                     cut_txt = (
-                        "<br><strong>تنبيهات الهيلاج والجيلية:</strong> " + html.escape(" · ".join(inspected["year_hyleg_cutters"]))
+                        "<div style='font-size:12.5px;color:#FDA4AF;margin-top:6px;'><strong>تنبيهات الهيلاج والجيلية:</strong> " + html.escape(" · ".join(inspected["year_hyleg_cutters"])) + "</div>"
                         if inspected["year_hyleg_cutters"]
                         else ""
                     )
+                    bad_blocks = "".join(
+                        f"""<div style="margin-bottom:10px;padding-bottom:8px;border-bottom:1px dashed rgba(255,255,255,0.12);">
+                        <div style="font-size:15px;font-weight:700;color:#F8FAFC;">{idx_b}. {html.escape(ev['title'])} <span style="color:#F87171;font-size:12.5px;">({ev['prob_pct']}% · {ev['score']} ن)</span></div>
+                        <div style="font-size:12.5px;color:#CBD5E1;line-height:1.65;">
+                        <strong>التحذير:</strong> {html.escape(ev['desc'])}<br>
+                        <strong>التسيير والعبور:</strong> {html.escape(ev['tasyir_ev'])} · {html.escape(ev['transit_ev'])}
+                        </div></div>"""
+                        for idx_b, ev in enumerate(inspected["top_bad"], start=1)
+                    )
                     st.markdown(
                         f"""<div class="year-card year-card-bad">
-                        <div style="color:#F87171;font-weight:700;font-size:15px;margin-bottom:6px;">⚠ أهم خبر سيئ في عمر {inspected['age']} ({inspected['year']} م) · ترجيح {inspected['bad_prob_pct']}%</div>
-                        <div style="font-size:16px;font-weight:700;color:#F8FAFC;margin-bottom:6px;">{html.escape(inspected['best_bad']['title'])}</div>
-                        <div style="font-size:13px;color:#CBD5E1;line-height:1.7;">
-                        <strong>التحذير:</strong> {html.escape(inspected['best_bad']['desc'])}<br>
-                        <strong>سبب الترجيح:</strong> {html.escape(inspected['bad_reason'])}<br>
-                        <strong>التسيير:</strong> {html.escape(inspected['best_bad']['tasyir_ev'])}<br>
-                        <strong>العبور:</strong> {html.escape(inspected['best_bad']['transit_ev'])}{cut_txt}<br>
-                        {sb_txt}
-                        </div></div>""",
+                        <div style="color:#F87171;font-weight:700;font-size:15.5px;margin-bottom:8px;">⚠ أهم 3 أحداث سلبية في سنة {inspected['age']} ({inspected['year']} م)</div>
+                        {bad_blocks}{cut_txt}
+                        </div>""",
                         unsafe_allow_html=True,
                     )
 
@@ -2709,12 +2901,8 @@ def main():
                         "العمر": f"{y['age']} سنة",
                         "السنة وعودة الشمس": f"{y['year']} م ({y['sr_date']})",
                         "الانتهاء": y["prof_label"],
-                        "أهم حدث جيد": y["best_good"]["title"],
-                        "ترجيح الجيد": f"{y['good_prob_pct']}% ({y['best_good']['score']})",
-                        "دليل الجيد (التسيير والعبور)": f"{y['best_good']['tasyir_ev']} | {y['best_good']['transit_ev']}",
-                        "أهم خبر سيئ": y["best_bad"]["title"],
-                        "ترجيح السيئ": f"{y['bad_prob_pct']}% ({y['best_bad']['score']})",
-                        "دليل السيئ (التسيير والعبور)": f"{y['best_bad']['tasyir_ev']} | {y['best_bad']['transit_ev']}",
+                        "أهم 3 أحداث إيجابية": " | ".join(f"{i+1}) {e['title']} ({e['prob_pct']}%)" for i, e in enumerate(y["top_good"])),
+                        "أهم 3 أحداث سلبية": " | ".join(f"{i+1}) {e['title']} ({e['prob_pct']}%)" for i, e in enumerate(y["top_bad"])),
                         "قواطع الهيلاج والجيلية": " · ".join(y["year_hyleg_cutters"]) if y["year_hyleg_cutters"] else ("نشاط: " + "، ".join(y["outer_active"]) if y["outer_active"] else "—"),
                     }
                     for y in filtered_years
