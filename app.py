@@ -110,8 +110,8 @@ st.markdown(
         --card-border: rgba(229, 184, 105, 0.22);
         --gold-glow: #F59E0B;
         --starlight-gold: #E5B869;
-        --text-primary: #F8FAFC;
-        --text-secondary: #94A3B8;
+        --text-primary: #FFFFFF;
+        --text-secondary: #FFFFFF;
         --accent-blue: #38BDF8;
     }
 
@@ -124,11 +124,30 @@ st.markdown(
             radial-gradient(circle at 90% 10%, rgba(56, 189, 248, 0.08) 0%, transparent 40%),
             radial-gradient(circle at 10% 90%, rgba(245, 158, 11, 0.06) 0%, transparent 40%),
             linear-gradient(180deg, #070A11 0%, #0F172A 100%) !important;
-        color: var(--text-primary) !important;
+        color: #FFFFFF !important;
     }
 
     [data-testid="stHeader"] { background: transparent !important; }
     div[data-testid="stHorizontalBlock"] { gap: 1.2rem !important; }
+
+    /* ضمان وضوح النصوص العامة وعناوين الحقول والنصوص التوضيحية باللون الأبيض الناصع */
+    [data-testid="stMarkdownContainer"],
+    [data-testid="stMarkdownContainer"] p,
+    [data-testid="stMarkdownContainer"] li,
+    [data-testid="stMarkdownContainer"] span,
+    [data-testid="stWidgetLabel"],
+    [data-testid="stWidgetLabel"] p,
+    [data-testid="stWidgetLabel"] label,
+    [data-testid="stCaptionContainer"],
+    [data-testid="stCaptionContainer"] p,
+    .stCaption,
+    [data-testid="stRadio"] label,
+    [data-testid="stCheckbox"] label,
+    [data-testid="stExpander"] summary,
+    [data-testid="stExpander"] summary p,
+    button[data-baseweb="tab"] {
+        color: #FFFFFF !important;
+    }
 
     .astro-banner {
         position: relative;
@@ -154,7 +173,7 @@ st.markdown(
     }
 
     .astro-banner p {
-        color: var(--text-secondary) !important;
+        color: #FFFFFF !important;
         font-size: 14.5px !important;
         margin: 8px 0 0 0 !important;
         line-height: 1.7;
@@ -168,7 +187,13 @@ st.markdown(
         box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
     }
 
-    div[data-testid="stMetric"] label { color: var(--text-secondary) !important; font-size: 13.5px !important; }
+    div[data-testid="stMetric"] label,
+    div[data-testid="stMetric"] [data-testid="stMetricLabel"],
+    div[data-testid="stMetric"] [data-testid="stMetricLabel"] p {
+        color: #FFFFFF !important;
+        font-size: 13.5px !important;
+    }
+
     div[data-testid="stMetric"] [data-testid="stMetricValue"] {
         color: #FFFFFF !important;
         font-size: 26px !important;
@@ -194,6 +219,13 @@ st.markdown(
         text-align: right !important;
     }
 
+    .stTextInput input::placeholder,
+    .stNumberInput input::placeholder,
+    .stDateInput input::placeholder {
+        color: rgba(255, 255, 255, 0.85) !important;
+        opacity: 1 !important;
+    }
+
     div[data-baseweb="select"] input {
         border: none !important;
         background: transparent !important;
@@ -212,7 +244,9 @@ st.markdown(
 
     div[data-baseweb="select"] svg { fill: #FFFFFF !important; }
 
-    .stButton > button {
+    .stButton > button,
+    .stButton > button p,
+    .stButton > button span {
         background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%) !important;
         color: #070A11 !important;
         font-weight: 700 !important;
@@ -226,6 +260,16 @@ st.markdown(
         border-left: 1px solid rgba(255, 255, 255, 0.08) !important;
         direction: rtl !important;
         text-align: right !important;
+        color: #FFFFFF !important;
+    }
+
+    section[data-testid="stSidebar"] p,
+    section[data-testid="stSidebar"] span,
+    section[data-testid="stSidebar"] label,
+    section[data-testid="stSidebar"] h1,
+    section[data-testid="stSidebar"] h2,
+    section[data-testid="stSidebar"] h3 {
+        color: #FFFFFF !important;
     }
 
     .year-card {
@@ -234,6 +278,7 @@ st.markdown(
         border-radius: 14px;
         padding: 16px 20px;
         margin-bottom: 12px;
+        color: #FFFFFF !important;
     }
     .year-card-good { border-right: 4px solid #10B981; }
     .year-card-bad { border-right: 4px solid #EF4444; }
@@ -255,6 +300,7 @@ st.markdown(
         border-radius: 16px;
         padding: 20px 24px;
         margin: 14px 0 18px 0;
+        color: #FFFFFF !important;
     }
     .mundane-item {
         background: rgba(7, 10, 17, 0.65);
@@ -262,6 +308,7 @@ st.markdown(
         border-radius: 10px;
         padding: 12px 14px;
         margin-bottom: 10px;
+        color: #FFFFFF !important;
     }
 
     @media print {
@@ -271,7 +318,6 @@ st.markdown(
     """,
     unsafe_allow_html=True,
 )
-
 st.markdown(
     """
     <div class="astro-banner">
