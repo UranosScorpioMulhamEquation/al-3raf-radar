@@ -59,15 +59,15 @@ if not st.session_state["authenticated"]:
             direction: rtl !important;
             text-align: right !important;
             background-color: #05080F !important;
-            color: #FFFFFF !important;
+            color: #000000 !important;
         }
         [data-testid="stMarkdownContainer"], p, label, h1, h2, h3, span, input {
-            color: #FFFFFF !important;
+            color: #000000 !important;
         }
         div[data-baseweb="input"], div[data-baseweb="base-input"] {
             background-color: #0B1220 !important;
             border: 1px solid rgba(255,255,255,0.28) !important;
-            color: #FFFFFF !important;
+            color: #000000 !important;
         }
         .stButton > button {
             background-color: #111A2E !important;
