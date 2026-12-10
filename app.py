@@ -59,7 +59,7 @@ if not st.session_state["authenticated"]:
             direction: rtl !important;
             text-align: right !important;
             background-color: #05080F !important;
-            color: #000000 !important;
+            color: #FFFFFF !important;
         }
         [data-testid="stMarkdownContainer"], p, label, h1, h2, h3, span, input {
             color: #000000 !important;
