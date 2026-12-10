@@ -52,33 +52,6 @@ if "authenticated" not in st.session_state:
 
 if not st.session_state["authenticated"]:
     st.set_page_config(page_title="نظام الأمان والتحقق", layout="centered")
-    st.markdown(
-        """
-        <style>
-        html, body, .stApp, [data-testid="stAppViewContainer"] {
-            direction: rtl !important;
-            text-align: right !important;
-            background-color: #05080F !important;
-            color: #FFFFFF !important;
-        }
-        [data-testid="stMarkdownContainer"], p, label, h1, h2, h3, span, input {
-            color: #FFFFFF !important;
-        }
-        div[data-baseweb="input"], div[data-baseweb="base-input"] {
-            background-color: #0B1220 !important;
-            border: 1px solid rgba(255,255,255,0.28) !important;
-            color: #FFFFFF !important;
-        }
-        .stButton > button {
-            background-color: #111A2E !important;
-            color: #FFFFFF !important;
-            border: 1.5px solid #E5B869 !important;
-            font-weight: 700 !important;
-        }
-        </style>
-        """,
-        unsafe_allow_html=True,
-    )
     st.title("🛡️ تفعيل نظام الأمان الفلكي")
     st.warning("الرجاء إرسال معرف الجهاز (Machine ID) للمطور للتفعيل: mulham81ahmed@gmail.com")
 
