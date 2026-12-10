@@ -52,33 +52,45 @@ if "authenticated" not in st.session_state:
 
 if not st.session_state["authenticated"]:
     st.set_page_config(page_title="نظام الأمان والتحقق", layout="centered")
-    st.markdown(
-        """
-        <style>
-        html, body, .stApp, [data-testid="stAppViewContainer"] {
-            direction: rtl !important;
-            text-align: right !important;
-            background-color: #05080F !important;
-            color: #FFFFFF !important;
-        }
-        [data-testid="stMarkdownContainer"], p, label, h1, h2, h3, span, input {
-            color: #000000 !important;
-        }
-        div[data-baseweb="input"], div[data-baseweb="base-input"] {
-            background-color: #0B1220 !important;
-            border: 1px solid rgba(255,255,255,0.28) !important;
-            color: #000000 !important;
-        }
-        .stButton > button {
-            background-color: #111A2E !important;
-            color: #000000 !important;
-            border: 1.5px solid #E5B869 !important;
-            font-weight: 700 !important;
-        }
-        </style>
-        """,
-        unsafe_allow_html=True,
-    )
+st.markdown(
+    """
+    <style>
+    html, body, .stApp, [data-testid="stAppViewContainer"], [data-testid="stHeader"] {
+        direction: rtl !important;
+        text-align: right !important;
+        background-color: #050811 !important;
+        color: #F8FAFC !important;
+    }
+
+    [data-testid="stMarkdownContainer"], p, label, h1, h2, h3, span {
+        color: #F8FAFC !important;
+    }
+
+    /* الإبقاء على نص التنبيهات والرسائل الملونة واضحاً */
+    [data-testid="stAlert"] p, [data-testid="stAlert"] span, [data-testid="stAlert"] a {
+        color: #0F172A !important;
+    }
+
+    div[data-baseweb="input"], div[data-baseweb="base-input"] {
+        background-color: #FFFFFF !important;
+        border: 1px solid rgba(255, 255, 255, 0.35) !important;
+    }
+
+    div[data-baseweb="input"] input, div[data-baseweb="base-input"] input {
+        color: #0F172A !important;
+        background-color: #FFFFFF !important;
+    }
+
+    .stButton > button, .stButton > button * {
+        background-color: #111A2E !important;
+        color: #FFFFFF !important;
+        border: 1.5px solid #E5B869 !important;
+        font-weight: 700 !important;
+    }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
     st.title("🛡️ تفعيل نظام الأمان الفلكي")
     st.warning("الرجاء إرسال معرف الجهاز (Machine ID) للمطور للتفعيل: mulham81ahmed@gmail.com")
 
