@@ -71,7 +71,7 @@ if not st.session_state["authenticated"]:
         }
         .stButton > button {
             background-color: #111A2E !important;
-            color: #FFFFFF !important;
+            color: #000000 !important;
             border: 1.5px solid #E5B869 !important;
             font-weight: 700 !important;
         }
