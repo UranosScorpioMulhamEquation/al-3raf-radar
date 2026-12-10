@@ -272,10 +272,13 @@ st.markdown(
         font-weight: 700 !important;
     }
 
-    div[data-testid="stMetric"] [data-testid="stMetricDelta"],
-    div[data-testid="stMetric"] [data-testid="stMetricDelta"] div {
-        color: #FFFFFF !important;
-        -webkit-text-fill-color: #FFFFFF !important;
+div[data-testid="stMetric"] [data-testid="stMetricDelta"],
+    div[data-testid="stMetric"] [data-testid="stMetricDelta"] *,
+    div[data-testid="stMetric"] [data-testid="stMetricDelta"] svg {
+        background-color: #FFFFFF !important;
+        color: #000000 !important;
+        -webkit-text-fill-color: #000000 !important;
+        fill: #000000 !important;
     }
 
     div[data-baseweb="input"],
@@ -285,22 +288,25 @@ st.markdown(
     [data-baseweb="menu"],
     ul[role="listbox"],
     li[role="option"] {
-        background: #0B1222 !important;
+        background-color: #FFFFFF !important;
         border-color: rgba(255, 255, 255, 0.22) !important;
         border-radius: 10px !important;
-        color: #FFFFFF !important;
+        color: #000000 !important;
+        -webkit-text-fill-color: #000000 !important;
     }
 
     li[role="option"]:hover, li[role="option"][aria-selected="true"] {
-        background: #172542 !important;
-        color: #FFFFFF !important;
+        background-color: #E2E8F0 !important;
+        color: #000000 !important;
+        -webkit-text-fill-color: #000000 !important;
     }
 
-    .stTextInput input, .stNumberInput input, .stDateInput input {
+    .stTextInput input, .stNumberInput input, .stDateInput input,
+    div[data-baseweb="input"] input, div[data-baseweb="base-input"] input {
         border: none !important;
-        background: transparent !important;
-        color: #FFFFFF !important;
-        -webkit-text-fill-color: #FFFFFF !important;
+        color: #000000 !important;
+        -webkit-text-fill-color: #000000 !important;
+        caret-color: #000000 !important;
         font-family: var(--font-main) !important;
         padding: 8px 12px !important;
         direction: rtl !important;
@@ -310,32 +316,26 @@ st.markdown(
     .stTextInput input::placeholder,
     .stNumberInput input::placeholder,
     .stDateInput input::placeholder {
-        color: #FFFFFF !important;
-        opacity: 0.85 !important;
+        color: #000000 !important;
+        -webkit-text-fill-color: #000000 !important;
+        opacity: 0.75 !important;
     }
 
-    div[data-baseweb="select"] input {
-        border: none !important;
-        background: transparent !important;
-        padding: 0 !important;
-        margin: 0 !important;
-        color: #FFFFFF !important;
-    }
-
+    div[data-baseweb="select"] input,
     div[data-baseweb="select"] div,
     div[data-baseweb="select"] span,
     div[data-baseweb="select"] [data-testid="stMarkdownContainer"] p {
-        color: #FFFFFF !important;
-        -webkit-text-fill-color: #FFFFFF !important;
+        color: #000000 !important;
+        -webkit-text-fill-color: #000000 !important;
         text-align: right !important;
     }
 
     div[data-baseweb="select"] svg,
-    .stNumberInput button svg {
-        fill: #FFFFFF !important;
-        color: #FFFFFF !important;
+    .stNumberInput button svg,
+    .stDateInput svg {
+        fill: #000000 !important;
+        color: #000000 !important;
     }
-
     .stButton > button,
     .stDownloadButton > button {
         background: linear-gradient(135deg, #131D34 0%, #0C1324 100%) !important;
@@ -381,8 +381,23 @@ st.markdown(
     section[data-testid="stSidebar"] h1,
     section[data-testid="stSidebar"] h2,
     section[data-testid="stSidebar"] h3,
-    section[data-testid="stSidebar"] div {
+    section[data-testid="stSidebar"] [data-testid="stWidgetLabel"] p,
+    section[data-testid="stSidebar"] [data-testid="stCaptionContainer"] p,
+    section[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p,
+    section[data-testid="stSidebar"] [data-testid="stRadio"] label,
+    section[data-testid="stSidebar"] [data-testid="stRadio"] p,
+    section[data-testid="stSidebar"] h1,
+    section[data-testid="stSidebar"] h2,
+    section[data-testid="stSidebar"] h3 {
         color: #FFFFFF !important;
+        -webkit-text-fill-color: #FFFFFF !important;
+    }
+    section[data-testid="stSidebar"] [data-baseweb="input"] *,
+    section[data-testid="stSidebar"] [data-baseweb="base-input"] *,
+    section[data-testid="stSidebar"] [data-baseweb="select"] *,
+    section[data-testid="stSidebar"] input {
+        color: #000000 !important;
+        -webkit-text-fill-color: #000000 !important;
     }
 
     .year-card {
