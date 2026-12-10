@@ -52,6 +52,33 @@ if "authenticated" not in st.session_state:
 
 if not st.session_state["authenticated"]:
     st.set_page_config(page_title="نظام الأمان والتحقق", layout="centered")
+    st.markdown(
+        """
+        <style>
+        html, body, .stApp, [data-testid="stAppViewContainer"] {
+            direction: rtl !important;
+            text-align: right !important;
+            background-color: #05080F !important;
+            color: #FFFFFF !important;
+        }
+        [data-testid="stMarkdownContainer"], p, label, h1, h2, h3, span, input {
+            color: #FFFFFF !important;
+        }
+        div[data-baseweb="input"], div[data-baseweb="base-input"] {
+            background-color: #0B1220 !important;
+            border: 1px solid rgba(255,255,255,0.28) !important;
+            color: #FFFFFF !important;
+        }
+        .stButton > button {
+            background-color: #111A2E !important;
+            color: #FFFFFF !important;
+            border: 1.5px solid #E5B869 !important;
+            font-weight: 700 !important;
+        }
+        </style>
+        """,
+        unsafe_allow_html=True,
+    )
     st.title("🛡️ تفعيل نظام الأمان الفلكي")
     st.warning("الرجاء إرسال معرف الجهاز (Machine ID) للمطور للتفعيل: mulham81ahmed@gmail.com")
 
@@ -157,9 +184,6 @@ st.markdown(
     [data-testid="stSlider"] div,
     [data-testid="stExpander"] summary,
     [data-testid="stExpander"] summary p,
-    [data-testid="stAlert"],
-    [data-testid="stAlert"] p,
-    [data-testid="stNotification"],
     button[data-baseweb="tab"],
     button[data-baseweb="tab"] p,
     button[data-baseweb="tab"] span {
@@ -167,10 +191,34 @@ st.markdown(
         -webkit-text-fill-color: #FFFFFF !important;
     }
 
-    [data-testid="stAlert"] {
-        background-color: #0E172A !important;
-        border: 1px solid rgba(255, 255, 255, 0.22) !important;
+    [data-testid="stAlert"],
+    [data-testid="stAlertContainer"],
+    [data-testid="stNotification"],
+    div[role="alert"] {
         border-radius: 12px !important;
+    }
+    [data-testid="stAlert"] *,
+    [data-testid="stAlert"] p,
+    [data-testid="stAlert"] span,
+    [data-testid="stAlert"] [data-testid="stMarkdownContainer"] p,
+    [data-testid="stAlertContainer"] *,
+    [data-testid="stAlertContainer"] p,
+    [data-testid="stAlertContainer"] span,
+    [data-testid="stAlertContainer"] [data-testid="stMarkdownContainer"] p,
+    [data-testid="stNotification"] *,
+    [data-testid="stNotification"] p,
+    [data-testid="stNotification"] span,
+    div[role="alert"] *,
+    div[role="alert"] p,
+    div[role="alert"] span,
+    div[role="alert"] [data-testid="stMarkdownContainer"] p,
+    section[data-testid="stSidebar"] [data-testid="stAlert"] *,
+    section[data-testid="stSidebar"] [data-testid="stAlert"] p,
+    section[data-testid="stSidebar"] [data-testid="stAlertContainer"] *,
+    section[data-testid="stSidebar"] [data-testid="stAlertContainer"] p,
+    section[data-testid="stSidebar"] div[role="alert"] p {
+        color: #000000 !important;
+        -webkit-text-fill-color: #000000 !important;
     }
 
     .stTabs [data-baseweb="tab-list"] {
@@ -245,7 +293,7 @@ st.markdown(
         font-weight: 700 !important;
     }
 
-div[data-testid="stMetric"] [data-testid="stMetricDelta"],
+    div[data-testid="stMetric"] [data-testid="stMetricDelta"],
     div[data-testid="stMetric"] [data-testid="stMetricDelta"] *,
     div[data-testid="stMetric"] [data-testid="stMetricDelta"] svg {
         background-color: #FFFFFF !important;
@@ -275,6 +323,7 @@ div[data-testid="stMetric"] [data-testid="stMetricDelta"],
     }
 
     .stTextInput input, .stNumberInput input, .stDateInput input,
+    [data-testid="stDateInput"] input,
     div[data-baseweb="input"] input, div[data-baseweb="base-input"] input {
         border: none !important;
         color: #000000 !important;
@@ -294,7 +343,14 @@ div[data-testid="stMetric"] [data-testid="stMetricDelta"],
         opacity: 0.75 !important;
     }
 
-    div[data-baseweb="select"] input,
+    div[data-baseweb="select"] input {
+        border: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        color: #000000 !important;
+        -webkit-text-fill-color: #000000 !important;
+    }
+
     div[data-baseweb="select"] div,
     div[data-baseweb="select"] span,
     div[data-baseweb="select"] [data-testid="stMarkdownContainer"] p {
@@ -309,6 +365,7 @@ div[data-testid="stMetric"] [data-testid="stMetricDelta"],
         fill: #000000 !important;
         color: #000000 !important;
     }
+
     .stButton > button,
     .stDownloadButton > button {
         background: linear-gradient(135deg, #131D34 0%, #0C1324 100%) !important;
@@ -348,12 +405,6 @@ div[data-testid="stMetric"] [data-testid="stMetricDelta"],
         color: #FFFFFF !important;
     }
 
-    section[data-testid="stSidebar"] p,
-    section[data-testid="stSidebar"] span,
-    section[data-testid="stSidebar"] label,
-    section[data-testid="stSidebar"] h1,
-    section[data-testid="stSidebar"] h2,
-    section[data-testid="stSidebar"] h3,
     section[data-testid="stSidebar"] [data-testid="stWidgetLabel"] p,
     section[data-testid="stSidebar"] [data-testid="stCaptionContainer"] p,
     section[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p,
@@ -368,7 +419,14 @@ div[data-testid="stMetric"] [data-testid="stMetricDelta"],
     section[data-testid="stSidebar"] [data-baseweb="input"] *,
     section[data-testid="stSidebar"] [data-baseweb="base-input"] *,
     section[data-testid="stSidebar"] [data-baseweb="select"] *,
-    section[data-testid="stSidebar"] input {
+    section[data-testid="stSidebar"] [data-testid="stDateInput"] *,
+    section[data-testid="stSidebar"] input,
+    section[data-testid="stSidebar"] [data-testid="stAlert"] *,
+    section[data-testid="stSidebar"] [data-testid="stAlert"] [data-testid="stMarkdownContainer"] p,
+    section[data-testid="stSidebar"] [data-testid="stAlertContainer"] *,
+    section[data-testid="stSidebar"] [data-testid="stAlertContainer"] [data-testid="stMarkdownContainer"] p,
+    section[data-testid="stSidebar"] div[role="alert"] *,
+    section[data-testid="stSidebar"] div[role="alert"] [data-testid="stMarkdownContainer"] p {
         color: #000000 !important;
         -webkit-text-fill-color: #000000 !important;
     }
